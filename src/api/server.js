@@ -578,10 +578,12 @@ export function createApiServer({ apiHome, signingKeyPath = null, globalConcurre
     })();
     return monitorPass;
   };
-  if (monitorScheduler) {
+  if (monitorScheduler && process.env.DISABLE_BACKGROUND_JOBS !== "1") {
     const timer = setInterval(() => { runMonitorPass(); }, monitorTickMs);
     timer.unref();
     server.on('close', () => clearInterval(timer));
+  } else if (monitorScheduler) {
+    console.log('[monitor] Background jobs disabled (DISABLE_BACKGROUND_JOBS=1).');
   }
 
   return { server, queue, apiHome, runMonitorPass };
