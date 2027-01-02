@@ -23,8 +23,9 @@
 
 /* ============================= Header ============================= */
 .app-header {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 14px 28px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 64px;
+  padding: 0 28px;
   border-bottom: 1px solid var(--panel-border);
   background: var(--panel);
   backdrop-filter: var(--blur);
@@ -67,7 +68,7 @@
 .tab.active::after { transform: scaleX(1); }
 
 .tab-content {
-  flex: 1; padding: 22px 28px 60px; max-width: 1340px; width: 100%; margin: 0 auto;
+  flex: 1; padding: 22px 28px 60px; max-width: 1440px; width: 100%; margin: 0 auto;
   animation: fade-up 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -109,8 +110,7 @@
 }
 .connect-hero h1 {
   margin: 4px 0 8px; font-size: 26px; letter-spacing: -0.02em;
-  background: linear-gradient(120deg, var(--text) 40%, var(--accent) 70%, var(--accent-2));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  color: var(--text);
 }
 .connect-hero p { margin: 0; color: var(--text-dim); font-size: 14px; }
 .connect-form { display: flex; flex-direction: column; gap: 14px; }
@@ -237,10 +237,12 @@ tbody tr { animation: fade-up 260ms cubic-bezier(0.16, 1, 0.3, 1) both; }
 
 .spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid rgba(127, 127, 127, 0.3); border-top-color: currentColor; border-radius: 50%; margin-right: 6px; vertical-align: -1px; animation: spin 700ms linear infinite; }
 
-@media (max-width: 640px) {
-  .app-header { padding: 12px 16px; }
+@media (max-width: 768px) {
+  .app-header { padding: 0 16px; min-height: 64px; gap: 10px; }
+  .header-status { flex-wrap: nowrap; gap: 6px; }
   .tabs { padding: 10px 16px 0; }
   .tab-content { padding: 16px 16px 44px; }
+  .tab-grid { grid-template-columns: 1fr; }
   .connect-features { grid-template-columns: 1fr; }
 }
 
